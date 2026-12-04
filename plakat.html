@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR plakát na nástěnku – Žákovský parlament</title>
+  <link rel="icon" href="assets/img/piktogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <main class="wrap page poster">
+    <img src="assets/logo.svg" width="280" height="77" alt="SPŠE a VOŠ Pardubice">
+    <h1>Máš nápad?</h1>
+    <p class="lead">Žákovský parlament ho projedná na nejbližším zasedání. Klidně anonymně.</p>
+    <div class="poster-qr">
+      <img id="qr" src="assets/img/qr.png" alt="QR kód na web žákovského parlamentu">
+      <p id="qr-missing" hidden>Sem patří QR kód (assets/img/qr.png)</p>
+    </div>
+    <p><strong id="address"></strong></p>
+    <div class="no-print admin-box">
+      <p><strong>Jak vytvořit QR kód (jednou po zveřejnění webu):</strong></p>
+      <ol>
+        <li>V prohlížeči Edge nebo Chrome otevři zveřejněný web, nejlépe rovnou adresu končící <code>#napad</code>.</li>
+        <li>Pravým tlačítkem na stránku → „Vytvořit QR kód pro tuto stránku“ (v Chrome také přes Odeslat / Sdílet) → stáhnout.</li>
+        <li>Soubor přejmenuj na <code>qr.png</code> a nahraj do složky <code>assets/img/</code>.</li>
+        <li>Obnov tuto stránku, vyzkoušej kód telefonem a vytiskni (Ctrl+P).</li>
+      </ol>
+      <p><a href="index.html">← Zpět na web</a></p>
+    </div>
+  </main>
+  <script src="assets/js/typo.js"></script>
+  <script src="assets/js/plakat.js"></script>
+</body>
+</html>

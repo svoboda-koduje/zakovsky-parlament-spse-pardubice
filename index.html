@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Žákovský parlament – SPŠE a VOŠ Pardubice</title>
+  <meta name="description" content="Žákovský parlament SPŠE a VOŠ Pardubice: podej podnět, sleduj termíny schůzí, zápisy, stanovy a výsledky.">
+  <link rel="icon" href="assets/img/piktogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+  <div class="topbar">
+    <div class="wrap">
+      <a class="topbar-back" href="https://www.spse.cz">← www.spse.cz</a>
+      <nav aria-label="Školní systémy">
+        <ul>
+          <li><a href="https://i4.spse.cz/">Intranet</a></li>
+          <li><a href="https://bakalari.spse.cz/bakaweb/timetable/public/">Rozvrh</a></li>
+          <li><a href="https://mail.spse.cz">E-mail</a></li>
+          <li><a href="https://www.instagram.com/spsepce/">Instagram</a></li>
+          <li><a href="https://www.facebook.com/spse.cz">Facebook</a></li>
+          <li><a href="https://www.youtube.com/@spseavospardubice9535/videos">YouTube</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="wrap">
+      <a class="brand" href="#uvod">
+        <img src="assets/logo.svg" width="205" height="56" alt="SPŠE a VOŠ Pardubice">
+        <span>Žákovský<br>parlament</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="menu" aria-label="Hlavní menu">
+        <ul>
+          <li><a href="#o-nas">O nás</a></li>
+          <li><a href="#aktuality">Aktuality</a></li>
+          <li><a href="#kalendar">Kalendář</a></li>
+          <li><a href="#kraj">Krajská setkání</a></li>
+          <li><a href="#dokumenty">Dokumenty</a></li>
+          <li><a class="menu-cta" href="#napad">Mám nápad</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <p id="stav-dat" class="data-notice" role="status" hidden></p>
+  <noscript><p class="data-notice">Web potřebuje zapnutý JavaScript. Stanovy najdeš <a href="docs/stanovy-zp.pdf">tady (PDF)</a>.</p></noscript>
+
+  <main id="obsah" tabindex="-1">
+
+    <!-- 1. HERO -->
+    <section id="uvod" class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Studentská samospráva SPŠE a VOŠ Pardubice</p>
+          <h1>Tvůj hlas ve škole</h1>
+          <p class="lead">Jsme zástupci tříd, kteří jednají s vedením školy. Řešíme nápady a problémy ze všech oborů a ročníků – z hlavní budovy i z areálu Do Nového. Máš něco na srdci? Napiš nám, klidně anonymně.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="#napad">Podat podnět</a>
+            <a class="btn btn-light" href="#dokumenty">Zápisy a stanovy</a>
+            <a class="btn btn-light" href="#zapoj-se">Přijď jako host / Chci se přidat</a>
+          </div>
+          <p><a class="hero-download" href="docs/stanovy-zp.pdf" download="Stanovy-zakovskeho-parlamentu.pdf">⤓ Stáhnout Stanovy žákovského parlamentu (PDF)</a></p>
+        </div>
+        <aside class="next" aria-labelledby="next-h">
+          <h2 id="next-h">Nejbližší zasedání</h2>
+          <div id="next-meeting"><p>Načítám termín…</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. PODNĚT A VÝSLEDKY -->
+    <section id="jak-to-funguje" class="section">
+      <div class="wrap">
+        <h2>Co se stane s tvým podnětem</h2>
+        <ol class="steps">
+          <li><strong>Tvůj podnět</strong><span>Pošleš ho přes formulář, e-mailem nebo přes zástupce třídy.</span></li>
+          <li><strong>Projednání v parlamentu</strong><span>Zařadíme ho na nejbližší zasedání.</span></li>
+          <li><strong>Diskuse s vedením školy</strong><span>Vedení parlamentu ho předá a projedná možnosti.</span></li>
+          <li><strong>Konkrétní výsledek</strong><span>Dozvíš se, co se povedlo, nebo proč to nejde.</span></li>
+        </ol>
+        <h2>Co se podařilo</h2>
+        <div id="vysledky" class="grid"></div>
+      </div>
+    </section>
+
+    <!-- 3. AKTUALITY -->
+    <section id="aktuality" class="section section-alt">
+      <div class="wrap">
+        <h2>Aktuality</h2>
+        <p>Po každé schůzi tu najdeš krátké shrnutí v bodech. Oficiální zápisy jsou v <a href="#dokumenty">dokumentech</a>.</p>
+        <div id="filtry" class="filters" role="group" aria-label="Filtr podle kategorie"></div>
+        <p id="news-status" class="sr-only" role="status"></p>
+        <div id="news" class="grid"></div>
+        <button id="news-more" type="button" class="btn btn-outline" hidden>Zobrazit starší</button>
+      </div>
+    </section>
+
+    <!-- 4. KALENDÁŘ -->
+    <section id="kalendar" class="section">
+      <div class="wrap">
+        <h2>Kalendář</h2>
+        <div class="calendar-layout">
+          <div class="calendar">
+            <div class="cal-head">
+              <button type="button" id="cal-prev" aria-label="Předchozí měsíc">‹</button>
+              <h3 id="cal-title" aria-live="polite"></h3>
+              <button type="button" id="cal-next" aria-label="Další měsíc">›</button>
+            </div>
+            <div id="cal-grid" class="cal-grid"></div>
+            <ul class="legend">
+              <li class="t-schuze">Schůze ŽP</li>
+              <li class="t-akce">Školní akce</li>
+              <li class="t-volby">Volby</li>
+              <li class="t-kraj">Krajské setkání</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Nejbližší události</h3>
+            <ul id="event-list" class="event-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. KRAJSKÁ SETKÁNÍ -->
+    <section id="kraj" class="section section-kraj">
+      <div class="wrap">
+        <p class="eyebrow">Meziškolní spolupráce</p>
+        <h2>Setkání žákovských parlamentů Pardubického kraje</h2>
+        <p>Potkáváme se se zástupci parlamentů dalších škol, sdílíme zkušenosti a přenášíme dobrou praxi k nám.</p>
+        <p class="zrizovatel">Zřizovatelem SPŠE a VOŠ Pardubice je <a href="https://www.pardubickykraj.cz">Pardubický kraj</a>.</p>
+        <h3>Připravujeme</h3>
+        <div id="kraj-future" class="grid"></div>
+        <h3>Proběhlo – výstupy a dobrá praxe</h3>
+        <div id="kraj-past" class="grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. DOKUMENTY -->
+    <section id="dokumenty" class="section">
+      <div class="wrap">
+        <h2>Dokumenty</h2>
+        <h3>Základní dokumenty</h3>
+        <ul class="docs">
+          <li>
+            <div>
+              <strong>Stanovy žákovského parlamentu</strong>
+              <span>Platné od 1. 2. 2024 · PDF, 4 strany</span>
+            </div>
+            <div class="doc-actions">
+              <a class="btn btn-outline" href="docs/stanovy-zp.pdf" target="_blank" rel="noopener">Zobrazit<span class="sr-only"> stanovy (nová záložka)</span></a>
+              <a class="btn btn-primary" href="docs/stanovy-zp.pdf" download="Stanovy-zakovskeho-parlamentu.pdf">Stáhnout<span class="sr-only"> stanovy</span></a>
+            </div>
+          </li>
+        </ul>
+        <ul id="docs-basic" class="docs"></ul>
+
+        <details class="summary-box">
+          <summary>Stanovy v kostce (neoficiální shrnutí)</summary>
+          <ul>
+            <li>Parlament je samosprávný orgán studentů a poradní orgán školy. Členství je dobrovolné. (§ 1, § 2)</li>
+            <li>Třídy volí své zástupce. Ti hájí zájmy třídy a po jednání ji informují (až 5 minut z hodiny). (§ 3)</li>
+            <li>Schází se nejméně jednou za 2 měsíce, schůze se oznamuje alespoň 5 dní předem. (§ 3 odst. 7)</li>
+            <li>Vedení: předseda, statutární místopředseda pro obory M (areál Karla IV.), místopředseda pro obory L a H (areál Do Nového) a tajemník. (§ 4–7)</li>
+            <li>Na schůzi může přijít kterýkoli žák školy po domluvě se zástupcem třídy nebo s vedením parlamentu. (§ 8 odst. 3)</li>
+            <li>Zápis z jednání vzniká do 2 pracovních dnů. (§ 7 odst. 3)</li>
+          </ul>
+          <p>Závazné je vždy znění PDF.</p>
+        </details>
+
+        <h3>Archiv zápisů ze schůzí</h3>
+        <div id="minutes"></div>
+      </div>
+    </section>
+
+    <!-- 7. KDO JSME -->
+    <section id="o-nas" class="section section-alt">
+      <div class="wrap">
+        <h2>Kdo jsme</h2>
+        <p>Zastupujeme žáky všech oborů – v hlavní budově v ulici Karla IV. i v areálu Do Nového (Židov).</p>
+        <div id="people" class="grid people"></div>
+
+        <div class="two">
+          <div class="panel">
+            <h3>Kdy se na nás obrátit?</h3>
+            <ul>
+              <li>Máš nápad na akci nebo zlepšení ve škole.</li>
+              <li>Něco ve škole nefunguje a týká se to víc lidí.</li>
+              <li>Chceš, aby se o něčem jednalo s vedením školy.</li>
+              <li>Jsi prvák a nevíš, na koho se obrátit.</li>
+              <li>Chceš vědět, co parlament právě řeší.</li>
+            </ul>
+            <p>Osobní a krizové věci patří <a href="#pomoc">jinam – k odborníkům</a>.</p>
+          </div>
+          <div class="panel" id="zapoj-se">
+            <h3>Přijď jako host nebo se přidej</h3>
+            <p>Nemusíš být zástupcem třídy. Na schůzi můžeš přijít nezávazně – stačí se předem domluvit se zástupcem své třídy nebo s vedením parlamentu.</p>
+            <p>Otevřené pracovní týmy:</p>
+            <ul class="tags"><li>PR a sociální sítě</li><li>Akce</li><li>Web</li></ul>
+            <p><a class="btn btn-primary" href="mailto:kopack.li24@zaci.spse.cz?subject=Chci%20p%C5%99ij%C3%ADt%20na%20sch%C5%AFzi%20%C5%BDP">Ozvi se předsedkyni</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. PODNĚTY -->
+    <section id="napad" class="section">
+      <div class="wrap two">
+        <div>
+          <h2>Mám nápad nebo připomínku</h2>
+          <p class="guarantee"><strong>Garance:</strong> každý doručený podnět projednáme na nejbližším zasedání parlamentu.</p>
+          <form id="idea-form" novalidate>
+            <p>
+              <label for="f-kind">Čeho se to týká?</label>
+              <select id="f-kind" name="kategorie">
+                <option>Nápad na zlepšení</option>
+                <option>Připomínka k chodu školy</option>
+                <option>Akce</option>
+                <option>Areál Do Nového (Židov)</option>
+                <option>Chci se zapojit</option>
+                <option>Jiné</option>
+              </select>
+            </p>
+            <p>
+              <label for="f-text">Tvůj podnět <span class="req">(povinné)</span></label>
+              <textarea id="f-text" name="text" rows="6" maxlength="3000" required aria-describedby="f-text-help"></textarea>
+              <small id="f-text-help">Neuváděj jména ani citlivé údaje o jiných lidech.</small>
+            </p>
+            <p>
+              <label for="f-name">Jméno / třída <span class="opt">(volitelné)</span></label>
+              <input id="f-name" name="jmeno" maxlength="100" autocomplete="off">
+            </p>
+            <p>
+              <label for="f-mail">E-mail <span class="opt">(volitelný – vyplň, jen když chceš odpověď)</span></label>
+              <input id="f-mail" name="email" type="email" maxlength="150" autocomplete="email">
+            </p>
+            <p class="hp" aria-hidden="true"><label>Toto pole nevyplňuj <input name="web" tabindex="-1" autocomplete="off"></label></p>
+            <p class="privacy-note">Když jméno a e-mail nevyplníš, neukládáme k podnětu nic o tom, kdo ho poslal. Technické záznamy poskytovatele serveru mohou obsahovat IP adresu. <a href="pristupnost.html#gdpr">Ochrana údajů</a></p>
+            <button class="btn btn-primary" type="submit">Odeslat podnět</button>
+            <div id="idea-status" role="status" class="form-status"></div>
+          </form>
+        </div>
+
+        <aside id="pomoc" class="crisis" aria-labelledby="crisis-h">
+          <h2 id="crisis-h">Citlivé a krizové situace</h2>
+          <p><strong>Šikana, kyberšikana, psychické nebo osobní potíže do formuláře parlamentu nepatří.</strong> Zástupci parlamentu jsou studenti – s tím ti pomohou odborníci.</p>
+          <ul>
+            <li id="trust-box"></li>
+            <li><strong>Školní psycholožka:</strong> Mgr. Lenka Procházková<br>
+              <a href="https://www.spse.cz/kontakty/skolni-poradenske-pracoviste">Školní poradenské pracoviště – kontakty</a></li>
+            <li><strong>Linka bezpečí</strong> (zdarma, nonstop)<br><a class="phone" href="tel:116111">116 111</a></li>
+          </ul>
+          <p>Hrozí-li bezprostřední nebezpečí, volej <a href="tel:112">112</a>.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 9. KOMUNITA -->
+    <section id="kontakt" class="section section-alt">
+      <div class="wrap two">
+        <div>
+          <h2>Sleduj nás</h2>
+          <p>Veřejné novinky najdeš na školních sítích a na tomto webu.</p>
+          <div class="cta">
+            <a class="btn btn-outline" href="https://www.instagram.com/spsepce/">Instagram</a>
+            <a class="btn btn-outline" href="https://www.facebook.com/spse.cz">Facebook</a>
+            <a class="btn btn-outline" href="https://www.youtube.com/@spseavospardubice9535/videos">YouTube</a>
+          </div>
+        </div>
+        <div>
+          <h2>Interní komunikace</h2>
+          <p>Zástupci tříd se domlouvají v <strong>Microsoft Teams</strong> a e-mailem. Tyto kanály nejsou veřejné a jejich obsah na web nepatří.</p>
+          <p><a class="btn btn-outline" href="https://teams.microsoft.com">Otevřít Teams</a> <a class="btn btn-outline" href="plakat.html">QR plakát na nástěnku</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div>
+        <img src="assets/logo-white.svg" width="220" height="60" alt="SPŠE a VOŠ Pardubice">
+        <p>Střední průmyslová škola elektrotechnická a Vyšší odborná škola Pardubice<br>Karla IV. 13, 530 02 Pardubice<br><a href="https://www.spse.cz">www.spse.cz</a></p>
+        <p>Zřizovatel: <a href="https://www.pardubickykraj.cz">Pardubický kraj</a></p>
+      </div>
+      <div>
+        <h2>Sítě</h2>
+        <ul>
+          <li><a href="https://www.instagram.com/spsepce/">Instagram</a></li>
+          <li><a href="https://www.facebook.com/spse.cz">Facebook</a></li>
+          <li><a href="https://www.youtube.com/@spseavospardubice9535/videos">YouTube</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Informace</h2>
+        <ul>
+          <li><a href="pristupnost.html">Prohlášení o přístupnosti</a></li>
+          <li><a href="pristupnost.html#gdpr">Ochrana osobních údajů a cookies</a></li>
+          <li><a href="admin.html">Správa obsahu</a></li>
+        </ul>
+        <p>Technická chyba na webu?<br>Mgr. Jaroslav Svoboda, <a href="mailto:svoboda@spse.cz?subject=Chyba%20na%20webu%20%C5%BDP">svoboda@spse.cz</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="cookie-bar" class="cookie-bar" role="region" aria-label="Informace o cookies" hidden>
+    <p>Nepoužíváme sledovací ani reklamní cookies. Do tvého prohlížeče ukládáme jen technické údaje nutné pro web. <a href="pristupnost.html#gdpr">Více</a></p>
+    <button type="button" class="btn btn-primary" id="cookie-ok">Rozumím</button>
+  </div>
+
+  <dialog id="event-dialog" aria-labelledby="dlg-title">
+    <h3 id="dlg-title"></h3>
+    <div id="dlg-body"></div>
+    <form method="dialog"><button class="btn btn-outline">Zavřít</button></form>
+  </dialog>
+
+  <script src="assets/js/typo.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="data/obsah.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

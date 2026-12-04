@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Správa obsahu – Žákovský parlament</title>
+  <link rel="icon" href="assets/img/piktogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <main class="wrap page">
+    <p><a href="index.html">← Zpět na web</a></p>
+    <h1>Správa obsahu</h1>
+    <p id="mode" class="admin-box" role="status"></p>
+
+    <form id="login" class="admin-box" hidden>
+      <div class="field"><label for="email">Školní e-mail</label><input id="email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="password">Heslo k administraci</label><input id="password" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn-primary" type="submit">Přihlásit</button>
+      <p id="login-error" role="alert"></p>
+    </form>
+
+    <div id="app" hidden>
+      <div class="row-actions">
+        <button type="button" class="btn btn-outline" id="export">Stáhnout zálohu (obsah.js)</button>
+        <button type="button" class="btn btn-outline" id="import" hidden>Nahrát výchozí obsah do databáze</button>
+        <button type="button" class="btn btn-outline" id="reset" hidden>Zahodit místní koncept</button>
+        <button type="button" class="btn btn-outline" id="logout" hidden>Odhlásit</button>
+      </div>
+      <nav class="admin-tabs" id="tabs" aria-label="Typ obsahu"></nav>
+      <p id="message" role="status" class="form-status"></p>
+      <div id="editor"></div>
+      <div id="list"></div>
+    </div>
+  </main>
+
+  <script src="assets/js/config.js"></script>
+  <script src="data/obsah.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

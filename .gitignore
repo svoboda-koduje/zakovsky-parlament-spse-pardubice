@@ -1,0 +1,10 @@
+# Systémové soubory Windows a macOS
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.DS_Store
+
+# Dočasné soubory editorů
+*~
+*.tmp
+*.bak
