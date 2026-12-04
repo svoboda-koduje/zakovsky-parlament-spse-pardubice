@@ -40,6 +40,6 @@ window.ZP_DATA = {
     { "id": "l2", "order": "2", "name": "Jméno doplníme", "role": "Statutární místopředseda/kyně pro obory M", "klass": "–", "field": "obory M", "area": "Areál Karla IV.", "email": "", "photo": "", "ukazka": true },
     { "id": "l3", "order": "3", "name": "Jméno doplníme", "role": "Místopředseda/kyně pro obory L a H", "klass": "–", "field": "obory L a H", "area": "Areál Do Nového (Židov)", "email": "", "photo": "", "ukazka": true },
     { "id": "l4", "order": "4", "name": "Jméno doplníme", "role": "Tajemník/tajemnice", "klass": "–", "field": "–", "area": "Zápisy z jednání", "email": "", "photo": "", "ukazka": true },
-    { "id": "l5", "order": "5", "name": "Mgr. Jaroslav Svoboda", "role": "Pedagogický koordinátor parlamentu", "klass": "", "field": "", "area": "Pedagog školy. Pomáhá parlamentu s jednáním s vedením školy.", "email": "svoboda@spse.cz", "photo": "" }
+    { "id": "l5", "order": "5", "name": "Mgr. Lea Bednaříková", "role": "Pedagogická koordinátorka parlamentu", "klass": "", "field": "", "area": "Pedagožka školy. Pomáhá parlamentu s jednáním s vedením školy.", "email": "bednarikova@spse.cz", "photo": "" }
   ]
 };
