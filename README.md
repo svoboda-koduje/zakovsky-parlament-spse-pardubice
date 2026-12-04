@@ -56,8 +56,8 @@ Na účtu zapni dvoufázové ověření. Repozitář ideálně patří škole (o
 1. Na supabase.com založ projekt, region v EU. Podmínky služby a zpracování údajů nejdřív proberte se školou.
 2. *SQL Editor* → vlož celý `supabase/schema.sql` → *Run*. Výsledkem jsou dva e-maily.
 3. *Authentication → Sign In / Providers*: **vypni „Allow new users to sign up“**. Nech zapnuté potvrzování e-mailu.
-4. *Authentication → Users → Add user → Create new user*: vytvoř `svoboda@spse.cz` a `kopack.li24@zaci.spse.cz`, zaškrtni *Auto Confirm User*. Každý ať má vlastní dlouhé heslo (aspoň 14 znaků); nikam ho nezapisuj do repozitáře. Heslo zadává ten, komu účet patří.
-5. *Project Settings → API*: zkopíruj *Project URL* a klíč *anon* nebo *publishable* do `assets/js/config.js` a nahraj soubor na GitHub. **Nikdy `service_role` / `secret`.**
+4. *Authentication → Users → Add user → Create new user*: vytvoř `svoboda@spse.cz` a `kopack.li24@zaci.spse.cz`, zaškrtni *Auto Confirm User*. Nastav zatím dočasné heslo a předej ho osobně nebo přes Teams, ne e-mailem. **Každý si po prvním přihlášení změní heslo tlačítkem „Změnit heslo“ v administraci**, takže ho pak nezná nikdo jiný. Hesla nikdy nepiš do repozitáře.
+5. *Project Settings → API Keys*: zkopíruj **Publishable key** (`sb_publishable_…`) do `assets/js/config.js`. Adresa projektu je `https://<Project ID>.supabase.co`, Project ID najdeš na stránce *General*. Soubor pak nahraj na GitHub. **Nikdy sem nedávej Secret key (`sb_secret_…`) ani `service_role`** – ty obcházejí všechna bezpečnostní pravidla a repozitář je veřejný.
 6. Otevři `admin.html`, přihlas se a klikni **Nahrát výchozí obsah do databáze**. Ukázkové záznamy pak uprav nebo smaž.
 
 Používáte-li vlastní doménu pro Supabase, doplň ji do `connect-src` v `index.html` a `admin.html`.
@@ -76,7 +76,7 @@ Používáte-li vlastní doménu pro Supabase, doplň ji do `connect-src` v `ind
 - Formulář přijme nejvýše 30 podnětů za 10 minut **dohromady za celý web**. Chrání to databázi před zahlcením, ale znamená to, že někdo může formulář na deset minut zablokovat ostatním. Chystáte-li anketu pro celou školu, limit v `schema.sql` (funkce `limit_podnetu`) dočasně zvyšte.
 - Podněty mažte průběžně. Jinak při zahlcení narůstá databáze a bezplatný tarif má omezenou velikost.
 - Smazáním záznamu se nahraný soubor nesmaže; odstraň ho v *Storage → soubory*.
-- Zapomenuté heslo: obnov účet v *Authentication → Users*.
+- Zapomenuté heslo: koordinátor nastaví nové v *Authentication → Users* a jeho majitel si ho pak v administraci hned změní. Web vlastní stránku pro obnovu hesla nemá.
 - Nahrané soubory jsou veřejné. Nenahrávej zápisy s citlivými údaji.
 
 ## 6. Správa obsahu
@@ -89,6 +89,7 @@ Používáte-li vlastní doménu pro Supabase, doplň ji do `connect-src` v `ind
 | Krajské setkání / výsledek | příslušná záložka; událost do kalendáře přidej zvlášť |
 | Vyměnit stanovy | přepiš `docs/stanovy-zp.pdf` na GitHubu (stejný název) a uprav shrnutí v `index.html` |
 | Schránka důvěry | doplň `schrankaDuveryUrl` v `config.js` |
+| Změnit si heslo | admin → **Změnit heslo** (nejméně 10 znaků) |
 
 Doporučený název zápisu: `Zápis č. 3 ze schůze ŽP – 16. 12. 2026`.
 

@@ -28,8 +28,27 @@
         <button type="button" class="btn btn-outline" id="export">Stáhnout zálohu (obsah.js)</button>
         <button type="button" class="btn btn-outline" id="import" hidden>Nahrát výchozí obsah do databáze</button>
         <button type="button" class="btn btn-outline" id="reset" hidden>Zahodit místní koncept</button>
+        <button type="button" class="btn btn-outline" id="passwd-open" hidden>Změnit heslo</button>
         <button type="button" class="btn btn-outline" id="logout" hidden>Odhlásit</button>
       </div>
+
+      <form id="passwd" class="admin-box" hidden>
+        <h2>Změna vlastního hesla</h2>
+        <p>Po první přihlášení si nastav vlastní heslo, které nikdo jiný nezná.</p>
+        <div class="field">
+          <label for="p1">Nové heslo (nejméně 10 znaků)</label>
+          <input id="p1" type="password" autocomplete="new-password" minlength="10" required>
+        </div>
+        <div class="field">
+          <label for="p2">Nové heslo ještě jednou</label>
+          <input id="p2" type="password" autocomplete="new-password" required>
+        </div>
+        <div class="row-actions">
+          <button class="btn btn-primary" type="submit">Uložit nové heslo</button>
+          <button type="button" class="btn btn-outline" id="passwd-cancel">Zrušit</button>
+        </div>
+        <p id="passwd-msg" role="alert" class="form-status"></p>
+      </form>
       <nav class="admin-tabs" id="tabs" aria-label="Typ obsahu"></nav>
       <p id="message" role="status" class="form-status"></p>
       <div id="editor"></div>

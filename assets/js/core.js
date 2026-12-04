@@ -136,6 +136,11 @@
           });
         });
     },
+    /* Změna vlastního hesla. Mění ho sám přihlášený uživatel, takže heslo
+       nemusí znát nikdo další – ani ten, kdo účet zakládal. */
+    changePassword: function (password) {
+      return request("/auth/v1/user", { method: "PUT", json: { password: password } });
+    },
     signOut: function () {
       var p = getSession() ? request("/auth/v1/logout?scope=local", { method: "POST" }).catch(function () {}) : Promise.resolve();
       return p.then(function () { setSession(null); });

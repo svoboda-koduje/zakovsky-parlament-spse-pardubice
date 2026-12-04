@@ -234,6 +234,7 @@
   function showApp() {
     $("login").hidden = true; $("app").hidden = false;
     $("logout").hidden = !api.configured;
+    $("passwd-open").hidden = !api.configured;
     $("reset").hidden = api.configured;
     $("mode").textContent = api.configured
       ? "Přihlášen(a): " + (api.getSession() || {}).email + ". Změny se na webu projeví ihned."
@@ -251,6 +252,35 @@
       .finally(function () { button.disabled = false; });
   });
   $("logout").addEventListener("click", function () { api.signOut().then(function () { $("list").replaceChildren(); $("editor").replaceChildren(); current = "aktuality"; showLogin(); }); });
+
+  /* ---------- Změna vlastního hesla ---------- */
+  function closePasswd() {
+    $("passwd").hidden = true;
+    $("p1").value = ""; $("p2").value = "";
+    $("passwd-msg").textContent = "";
+  }
+  $("passwd-open").addEventListener("click", function () {
+    $("passwd").hidden = !$("passwd").hidden;
+    if (!$("passwd").hidden) $("p1").focus();
+  });
+  $("passwd-cancel").addEventListener("click", closePasswd);
+  $("passwd").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var a = $("p1").value, b = $("p2").value, msg = $("passwd-msg");
+    function say(text, kind) { msg.textContent = text; msg.className = "form-status " + (kind || ""); }
+    if (a.length < 10) { say("Heslo musí mít aspoň 10 znaků.", "error"); $("p1").focus(); return; }
+    if (a !== b) { say("Hesla se neshodují.", "error"); $("p2").focus(); return; }
+    var button = ev.target.querySelector("button[type=submit]");
+    button.disabled = true;
+    say("Ukládám…");
+    api.changePassword(a)
+      .then(function () {
+        closePasswd();
+        message("Heslo bylo změněno. Při příštím přihlášení použij nové.", "ok");
+      })
+      .catch(function (e) { say("Heslo se nepodařilo změnit: " + e.message, "error"); })
+      .finally(function () { button.disabled = false; });
+  });
   $("export").addEventListener("click", exportData);
   $("import").addEventListener("click", importDefaults);
   $("reset").addEventListener("click", function () {

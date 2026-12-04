@@ -6,9 +6,11 @@
    NIKDY sem nevkládej heslo, klíč "service_role" ani "sb_secret_…".
    ========================================================================== */
 window.ZP_CONFIG = {
-  // Supabase → Project Settings → API. Dokud je prázdné, web běží z data/obsah.js.
-  supabaseUrl: "",
-  supabaseAnonKey: "",
+  // Supabase → Project Settings → API Keys. Dokud je klíč prázdný, web běží z data/obsah.js.
+  // Adresa = https://<Project ID>.supabase.co
+  supabaseUrl: "https://ksajulimjpycaigjufeu.supabase.co",
+  // Sem patří klíč "Publishable key" (sb_publishable_…), nikdy "Secret key".
+  supabaseAnonKey: "sb_publishable_1WR6aVeveonvTW8Yslx8mg_ei1GEHDn",
 
   // Anonymní schránka důvěry (FaceUp / NNTB). Doplň odkaz, který škola používá.
   schrankaDuveryUrl: "",
