@@ -38,7 +38,9 @@
       ["url", "Odkaz na reportáž", "link"], ["galleryUrl", "Odkaz na fotogalerii", "link"], ["image", "Fotografie", "image"]] },
     vedeni: { label: "Vedení", fields: [
       ["name", "Jméno", "text", true], ["role", "Funkce", "text", true], ["klass", "Třída", "text"], ["field", "Obor", "text"],
-      ["area", "Areál / náplň", "text"], ["email", "E-mail", "email"], ["photo", "Fotografie (jen se souhlasem)", "image"],
+      ["area", "Areál / náplň", "text"], ["email", "E-mail", "email"],
+      ["web", "Odkaz na profil na webu školy (jen u pedagogů)", "link"],
+      ["photo", "Fotografie (jen se souhlasem)", "image"],
       ["order", "Pořadí", "text"]] }
   };
 

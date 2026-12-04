@@ -168,6 +168,9 @@ dialog::backdrop { background: rgba(0,0,0,.55); }
 .person dl { display: grid; grid-template-columns: auto 1fr; gap: .1rem .8rem; text-align: left; font-size: .92rem; }
 .person dt { font-weight: 600; }
 .person dd { margin: 0; }
+/* Jméno jako odkaz na profil pedagoga. Barvu i podtržení dědí po ostatních
+   odkazech, jen zůstává tučné jako zbytek nadpisu karty. */
+.person-link { color: var(--blue-dark); }
 .mail { font-weight: 600; overflow-wrap: anywhere; }
 .two { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 860px) { .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }

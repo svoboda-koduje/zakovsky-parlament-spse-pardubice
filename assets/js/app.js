@@ -221,11 +221,22 @@
     fill($("people"), list.map(function (p) {
       var photo = Z.safeUrl(p.photo);
       var initials = p.ukazka ? "?" : String(p.name).replace(/^(Mgr|Ing|Bc|PhDr|RNDr)\.\s*/, "").split(/\s+/).map(function (w) { return w.charAt(0); }).slice(0, 2).join("");
+      /* Jméno se stane odkazem jen tehdy, je-li u člověka vyplněný profil
+         (typicky stránka pedagoga na www.spse.cz). Jinak zůstane obyčejným
+         textem, aby karty studentů nevedly nikam. */
+      var profil = Z.safeUrl(p.web);
+      var jmeno = profil
+        ? el("a", {
+            href: profil, class: "person-link",
+            target: /^https?:/i.test(profil) ? "_blank" : null,
+            rel: /^https?:/i.test(profil) ? "noopener noreferrer" : null
+          }, p.name, el("span", { class: "sr-only", text: " – profil na webu školy (nová záložka)" }))
+        : p.name;
       return el("article", { class: "card person" },
         photo ? el("img", { class: "avatar", src: photo, alt: "Foto: " + p.name, loading: "lazy" })
           : el("div", { class: "avatar", "aria-hidden": "true", text: initials }),
         el("p", { class: "role", text: p.role }),
-        el("h3", {}, p.name, " ", badge(p)),
+        el("h3", {}, jmeno, " ", badge(p)),
         el("dl", {},
           el("dt", { text: "Třída" }), el("dd", { text: p.klass || "–" }),
           el("dt", { text: "Obor" }), el("dd", { text: p.field || "–" })),
